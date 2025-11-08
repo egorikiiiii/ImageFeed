@@ -1,24 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina5_9" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--ImageList-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController title="ImageList" id="BYZ-38-t0r" customClass="ImagesListViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="DzO-sK-JVJ">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                                <color key="backgroundColor" name="YP Background (iOS)"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationWidth="10" reuseIdentifier="ImagesListCell" rowHeight="224" id="jj2-lJ-966" customClass="ImagesListCell" customModule="ImageFeed" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="375" height="224"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="jj2-lJ-966" id="EBw-6j-KMC">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="224"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="0" translatesAutoresizingMaskIntoConstraints="NO" id="8xa-JJ-WPh" userLabel="Cell Image">
+                                                    <rect key="frame" x="16" y="4" width="343" height="216"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="16"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="27 августа 2022" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0k8-oh-IPt" userLabel="Cell Date Label">
+                                                    <rect key="frame" x="24" y="196" width="343" height="16"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                    <color key="textColor" name="YP White (iOS)"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gC6-fr-lJx" userLabel="Cell Like Button">
+                                                    <rect key="frame" x="315" y="4" width="44" height="44"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="44" id="NIP-C7-UqY"/>
+                                                        <constraint firstAttribute="height" constant="44" id="xvD-xo-bwm"/>
+                                                    </constraints>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" image="Active"/>
+                                                </button>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="8xa-JJ-WPh" firstAttribute="leading" secondItem="EBw-6j-KMC" secondAttribute="leading" constant="16" id="DRf-gy-FIa"/>
+                                                <constraint firstItem="0k8-oh-IPt" firstAttribute="bottom" secondItem="8xa-JJ-WPh" secondAttribute="bottom" constant="-8" id="EVR-G9-dOD"/>
+                                                <constraint firstAttribute="trailing" secondItem="8xa-JJ-WPh" secondAttribute="trailing" constant="16" id="VCg-9Y-cKT"/>
+                                                <constraint firstItem="0k8-oh-IPt" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="8xa-JJ-WPh" secondAttribute="trailing" constant="8" id="WJo-Y9-De3"/>
+                                                <constraint firstItem="gC6-fr-lJx" firstAttribute="trailing" secondItem="8xa-JJ-WPh" secondAttribute="trailing" id="Ya8-QO-I8q"/>
+                                                <constraint firstItem="gC6-fr-lJx" firstAttribute="top" secondItem="8xa-JJ-WPh" secondAttribute="top" id="dsW-ae-BHD"/>
+                                                <constraint firstAttribute="bottom" secondItem="8xa-JJ-WPh" secondAttribute="bottom" constant="4" id="iBQ-yA-Os1"/>
+                                                <constraint firstItem="0k8-oh-IPt" firstAttribute="leading" secondItem="8xa-JJ-WPh" secondAttribute="leading" constant="8" id="lV0-Kc-l9u"/>
+                                                <constraint firstItem="8xa-JJ-WPh" firstAttribute="top" secondItem="EBw-6j-KMC" secondAttribute="top" constant="4" id="qNj-AT-M2f"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" name="YP Background (iOS)"/>
+                                        <connections>
+                                            <outlet property="cellDateLabel" destination="0k8-oh-IPt" id="7Nj-5a-OLk"/>
+                                            <outlet property="cellImage" destination="8xa-JJ-WPh" id="ZIF-eW-ZOq"/>
+                                            <outlet property="cellLikeButton" destination="gC6-fr-lJx" id="XU8-Tk-fQr"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="BYZ-38-t0r" id="dRr-dF-4Vq"/>
+                                    <outlet property="delegate" destination="BYZ-38-t0r" id="H58-Fu-Ue9"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" name="YP Black (iOS)"/>
+                        <constraints>
+                            <constraint firstItem="DzO-sK-JVJ" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="91O-v1-kNB"/>
+                            <constraint firstAttribute="trailing" secondItem="DzO-sK-JVJ" secondAttribute="trailing" id="Qf7-GR-yZE"/>
+                            <constraint firstItem="DzO-sK-JVJ" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="sz7-1h-bFG"/>
+                            <constraint firstAttribute="bottom" secondItem="DzO-sK-JVJ" secondAttribute="bottom" id="xd4-QF-ats"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="tableView" destination="DzO-sK-JVJ" id="ptf-90-t7T"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="12" y="-34"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="0" width="1600" height="1059"/>
+        <image name="Active" width="44" height="44"/>
+        <namedColor name="YP Background (iOS)">
+            <color red="0.10196078431372549" green="0.10588235294117647" blue="0.13333333333333333" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="YP Black (iOS)">
+            <color red="0.10196078431372549" green="0.10588235294117647" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="YP White (iOS)">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
 </document>
